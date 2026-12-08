@@ -7,6 +7,7 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { FurnitureService } from './furniture.service.js';
 import { CreateFurnitureDto } from './dto/create-furniture.dto.js';
@@ -21,9 +22,17 @@ export class FurnitureController {
     return this.furnitureService.create(dto);
   }
 
+  @Get('stats') 
+  getStats() {
+    return this.furnitureService.getStats();
+  }
+
   @Get()
-  findAll() {
-    return this.furnitureService.findAll();
+  findAll(
+    @Query('category') category?: string,
+    @Query('search') search?: string,
+  ) {
+    return this.furnitureService.findAll(category, search);
   }
 
   @Get(':id')
