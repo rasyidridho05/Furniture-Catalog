@@ -1,20 +1,20 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
-import {AppModule} from './app.module.js'
+import { AppModule } from './app.module.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist: true,            
-      forbidNonWhitelisted: true, 
+      whitelist: true,
+      forbidNonWhitelisted: true,
       transform: true,
     }),
   );
 
   app.enableCors({ origin: 'http://localhost:5173' });
-
+  app.enableShutdownHooks();
   await app.listen(3000);
 }
 bootstrap();
