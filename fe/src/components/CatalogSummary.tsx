@@ -1,4 +1,3 @@
-import React from 'react'
 import { rupiahFormat } from '../utils/rupiah.format'
 
 interface CatalogSummaryProps {

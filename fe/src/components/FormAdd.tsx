@@ -22,7 +22,7 @@ interface FormAddProps {
 
 const defaultForm = {
     name: '',
-    category: 'Soda' as CategoryFurniture,
+    category: 'Sofa' as CategoryFurniture,
     price: '',
     desc: '',
     image: ''
@@ -104,7 +104,7 @@ const FormAdd = ({ initial, onAdd, onClose }: FormAddProps) => {
                         type="button"
                         onClick={onClose}
                         aria-label="Close"
-                        className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-apple-bg text-apple-gray transition hover:bg-black/10"
+                        className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-brand-bg text-brand-gray transition hover:bg-black/10"
                     >
                         ✕
                     </button>
