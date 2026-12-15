@@ -19,3 +19,14 @@ model Furniture {
 
   @@map("furniture")
 }
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique @db.VarChar(150)
+  name      String   @db.VarChar(100)
+  password  String
+  role      String   @default("ADMIN")
+  createdAt DateTime @default(now())
+
+  @@map("users")
+}

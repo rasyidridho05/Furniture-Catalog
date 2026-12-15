@@ -1,11 +1,8 @@
-import React from 'react'
 import type { Furniture } from '../types/furniture';
 import { rupiahFormat } from '../utils/rupiah.format';
 
 interface CardProps {
     furniture: Furniture;
-    onDelete: (id: number) => void;
-    onEdit: (item: Furniture) => void;
 }
 
 const IMAGE = 'data:image/svg+xml;utf8,' +
@@ -16,8 +13,8 @@ const IMAGE = 'data:image/svg+xml;utf8,' +
      </svg>`
     );
 
-const Card = ({ furniture, onDelete, onEdit }: CardProps) => {
-    const { id, name, category, price, desc, image } = furniture;
+const Card = ({ furniture }: CardProps) => {
+    const { name, category, price, desc, image } = furniture;
 
     return (
         <article className="group flex flex-col overflow-hidden rounded-3xl bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/10">
@@ -43,17 +40,6 @@ const Card = ({ furniture, onDelete, onEdit }: CardProps) => {
 
                 <div className="mt-6 flex items-center justify-between">
                     <p className="text-lg font-semibold tracking-tight">{rupiahFormat(price)}</p>
-                    <div className="flex gap-4">
-                        <button onClick={() => onEdit(furniture)} className="text-sm text-orange-500 transition hover:underline">
-                            Edit
-                        </button>
-                        <button
-                            onClick={() => onDelete(id)}
-                            className="text-sm text-red-500 transition hover:underline"
-                        >
-                            Delete
-                        </button>
-                    </div>
                 </div>
             </div>
         </article>

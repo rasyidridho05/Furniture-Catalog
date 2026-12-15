@@ -8,15 +8,18 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import { FurnitureService } from './furniture.service.js';
 import { CreateFurnitureDto } from './dto/create-furniture.dto.js';
 import { UpdateFurnitureDto } from './dto/update-furniture.dto.js';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 
 @Controller('furniture')
 export class FurnitureController {
   constructor(private readonly furnitureService: FurnitureService) {}
 
+  @UseGuards(JwtAuthGuard)
   @Post()
   create(@Body() dto: CreateFurnitureDto) {
     return this.furnitureService.create(dto);
@@ -40,6 +43,7 @@ export class FurnitureController {
     return this.furnitureService.findOne(id);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Patch(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -48,6 +52,7 @@ export class FurnitureController {
     return this.furnitureService.update(id, dto);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.furnitureService.remove(id);
