@@ -7,6 +7,7 @@ import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { FurnitureModule } from './furniture/furniture.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { AiModule } from './ai/ai.module.js';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { AuthModule } from './auth/auth.module.js';
     PrismaModule,
     AuthModule,
     FurnitureModule,
+    AiModule,
   ],
   controllers: [AppController],
   providers: [

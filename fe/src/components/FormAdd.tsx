@@ -3,6 +3,8 @@ import type { ChangeEvent, FormEvent } from 'react';
 import { ListCategory } from '../types/furniture';
 import type { CategoryFurniture } from '../types/furniture';
 import type { Furniture } from '../types/furniture';
+import AiDraftPanel from './AiDraftPanel';
+import type { AiDraftResponse } from '../services/aiAPI';
 
 
 
@@ -43,6 +45,22 @@ const FormAdd = ({ initial, onAdd, onClose }: FormAddProps) => {
         : defaultForm
     );
     const [error, setError] = useState('');
+    const [aiInfo, setAiInfo] = useState<Pick<AiDraftResponse, 'warnings' | 'suspicious'> | null>(null);
+    const [reviewed, setReviewed] = useState(false);
+
+    // Human-in-the-loop: hasil AI hanya mengisi form sebagai draf, TIDAK disimpan otomatis.
+    const handleDraft = ({ draft, warnings, suspicious }: AiDraftResponse) => {
+        setForm((prev) => ({
+            ...prev,
+            name: draft.name,
+            category: draft.category,
+            price: draft.price > 0 ? String(draft.price) : '',
+            desc: draft.desc,
+        }));
+        setAiInfo({ warnings, suspicious });
+        setReviewed(false);
+        setError('');
+    };
 
     const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
     ) => {
@@ -67,6 +85,11 @@ const FormAdd = ({ initial, onAdd, onClose }: FormAddProps) => {
 
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+
+        if (aiInfo && !reviewed) {
+            setError('Centang konfirmasi bahwa Anda sudah memeriksa draf dari AI.');
+            return;
+        }
 
         const price = Number(form.price);
         if (!form.name.trim() || !price || price <= 0) {
@@ -113,6 +136,25 @@ const FormAdd = ({ initial, onAdd, onClose }: FormAddProps) => {
                         <h2 className="text-3xl font-semibold tracking-tight">{initial ? 'Edit Furniture' : 'Add new Furniture'}</h2>
                         <p className="mt-1 text-brand-gray">Lengkapi detail untuk menambahkan ke katalog.</p>
                     </div>
+
+                    {!initial && <AiDraftPanel onDraft={handleDraft} />}
+
+                    {aiInfo && (
+                        <div
+                            className={`rounded-2xl px-4 py-3 text-sm ${aiInfo.suspicious || aiInfo.warnings.length > 0 ? 'bg-amber-50 text-amber-800' : 'bg-emerald-50 text-emerald-800'}`}
+                        >
+                            <p className="font-semibold">
+                                📝 Form diisi oleh AI sebagai DRAF — periksa setiap field sebelum menyimpan.
+                            </p>
+                            {aiInfo.warnings.length > 0 && (
+                                <ul className="mt-1 list-disc pl-5">
+                                    {aiInfo.warnings.map((w) => (
+                                        <li key={w}>{w}</li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    )}
 
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                         <label className={label}>
@@ -181,13 +223,26 @@ const FormAdd = ({ initial, onAdd, onClose }: FormAddProps) => {
                         />
                     </label>
 
+                    {aiInfo && (
+                        <label className="flex items-center justify-center gap-2 text-sm text-brand-text">
+                            <input
+                                type="checkbox"
+                                checked={reviewed}
+                                onChange={(e) => setReviewed(e.target.checked)}
+                                className="h-4 w-4 accent-brand-blue"
+                            />
+                            Saya sudah memeriksa dan menyetujui draf dari AI
+                        </label>
+                    )}
+
                     {error && <p className="text-center text-sm text-red-600">{error}</p>}
 
                     <button
                         type="submit"
-                        className="mx-auto mt-2 rounded-full bg-brand-blue px-8 py-3 text-base font-medium text-white transition hover:bg-brand-blue-hover active:scale-[0.98]"
+                        disabled={Boolean(aiInfo) && !reviewed}
+                        className="mx-auto mt-2 rounded-full bg-brand-blue px-8 py-3 text-base font-medium text-white transition hover:bg-brand-blue-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                        {initial ? 'Save' : 'Add'}
+                        {initial ? 'Save' : aiInfo ? 'Konfirmasi & Simpan' : 'Add'}
                     </button>
                 </form>
             </div>

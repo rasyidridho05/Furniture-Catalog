@@ -129,3 +129,12 @@ Frontend mengambil data dari API dan mendukung alur penuh: tambah, ubah, dan hap
 - **Frontend:** React, Vite, TypeScript, Tailwind CSS
 - **Backend:** NestJS, class-validator, class-transformer
 - **Pengujian API:** REST Client (VS Code)
+
+## Pekan 13 — Integrasi AI (Isi Form dengan AI)
+
+- Rancangan arsitektur: [docs/T13/01-rancangan-arsitektur-ai.md](docs/T13/01-rancangan-arsitektur-ai.md)
+- Laporan: [docs/T13/02-laporan-pekan13.md](docs/T13/02-laporan-pekan13.md)
+- Endpoint: `POST /ai/furniture-draft` (JWT, throttle 10/menit) mengubah teks bebas menjadi draf `{ name, category, price, desc }` lewat Groq, lalu dinormalisasi oleh `normalizeFurnitureDraft()`.
+- Hasil AI hanya mengisi form sebagai draf; admin wajib mencentang konfirmasi dan menekan **Konfirmasi & Simpan**.
+
+Setup: salin `backend/.env.example` ke `backend/.env`, isi `GROQ_API_KEY` (gratis di https://console.groq.com/keys), lalu `npm run start:dev`. Unit test: `cd backend && npm test`.
