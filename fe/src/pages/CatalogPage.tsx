@@ -5,6 +5,7 @@ import CatalogSummary from '../components/CatalogSummary';
 import List from '../components/List';
 import Footer from '../components/Footer';
 import { getAllFurniture } from '../services/furnitureAPI';
+import { API_BASE_URL } from '../services/apiClient';
 
 export default function CatalogPage() {
   const [list, setList] = useState<Furniture[]>([]);
@@ -16,7 +17,7 @@ export default function CatalogPage() {
       .then(setList)
       .catch(() =>
         setErrorMsg(
-          'Gagal memuat data. Pastikan backend berjalan di http://localhost:3000',
+          `Gagal memuat data. Pastikan backend berjalan di ${API_BASE_URL}`,
         ),
       )
       .finally(() => setLoading(false));

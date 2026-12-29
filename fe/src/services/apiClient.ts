@@ -1,4 +1,7 @@
-export const API_BASE_URL = 'http://localhost:3000';
+// Dibaca saat build oleh Vite dari env VITE_API_BASE_URL (bukan rahasia: tetap terlihat di bundle).
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000'
+).replace(/\/+$/, '');
 export const TOKEN_STORAGE_KEY = 'accessToken';
 export const USER_STORAGE_KEY = 'authUser';
 

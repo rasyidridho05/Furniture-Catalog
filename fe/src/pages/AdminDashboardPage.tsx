@@ -7,7 +7,7 @@ import CatalogSummary from '../components/CatalogSummary';
 import FormAdd from '../components/FormAdd';
 import type { DataForm } from '../components/FormAdd';
 import Footer from '../components/Footer';
-import { ApiError } from '../services/apiClient';
+import { API_BASE_URL, ApiError } from '../services/apiClient';
 import {
   createFurniture,
   deleteFurniture,
@@ -33,7 +33,7 @@ export default function AdminDashboardPage() {
       .then(setList)
       .catch(() =>
         setErrorMsg(
-          'Gagal memuat data. Pastikan backend berjalan di http://localhost:3000',
+          `Gagal memuat data. Pastikan backend berjalan di ${API_BASE_URL}`,
         ),
       )
       .finally(() => setLoading(false));

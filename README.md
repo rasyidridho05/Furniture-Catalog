@@ -138,3 +138,10 @@ Frontend mengambil data dari API dan mendukung alur penuh: tambah, ubah, dan hap
 - Hasil AI hanya mengisi form sebagai draf; admin wajib mencentang konfirmasi dan menekan **Konfirmasi & Simpan**.
 
 Setup: salin `backend/.env.example` ke `backend/.env`, isi `GROQ_API_KEY` (gratis di https://console.groq.com/keys), lalu `npm run start:dev`. Unit test: `cd backend && npm test`.
+
+
+## Pekan 14 — Deployment
+
+- Panduan deploy (Neon + Render + Vercel): [docs/T14/01-panduan-deploy.md](docs/T14/01-panduan-deploy.md)
+- Laporan: [docs/T14/02-laporan-pekan14.md](docs/T14/02-laporan-pekan14.md)
+- Semua konfigurasi lewat env var: backend `PORT`, `CORS_ORIGINS`, `TRUST_PROXY`, `DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET`, `GROQ_API_KEY` (lihat `backend/.env.example`); frontend `VITE_API_BASE_URL` (lihat `fe/.env.example`).
